@@ -9,7 +9,7 @@ Initial pins and shared-preset changes remain review-only. Existing compatibilit
 constraints and deployment boundaries still apply; merging is not deployment
 approval, an infrastructure apply, or a runtime acceptance test.
 
-The central workflow matrix defines the ten repositories in this rollout.
+The central workflow matrix defines the repositories enrolled in the runner.
 Consumer PRs and CI protection changes are staged separately. The historical
 audit below describes the pre-rollout state, not proof of current enforcement.
 
@@ -32,6 +32,19 @@ second runner configuration. Per-repository rules override the shared preset.
 | homeassistant | Routine tested dependency updates automerge; NATS/Gemini, tools, add-on bases, major/pins/security/preset review-only; no deployment/flashing | dependency-tests |
 | dohm-ble | Routine updates automerge; major/pins/security/preset review-only; no BLE operations | Home Assistant hassfest, HACS, Unit tests |
 | unifi | Routine updates automerge after schema validation; operator plan/apply remains separate | validate |
+
+## Dependabot migration
+
+The central runner also enrolls the active repositories from the December 15
+Dependabot sweep. New consumers extend the reviewed v1.1.0 preset with a final
+all-package `automerge: false` rule; enrollment does not establish CI coverage or
+authorize automatic merging. Existing consumer policies remain unchanged.
+Archived `skillet` is excluded and remains archived.
+
+Remove Dependabot version-update configuration and disable automated security-fix
+PRs after verifying Renovate activation. Keep dependency graphs and vulnerability
+alerts enabled so Renovate can use advisories. Almanac assists Renovate-authored
+PRs; it is not the updater or a replacement for checks.
 
 ## Publication is not deployment
 
