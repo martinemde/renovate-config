@@ -64,6 +64,22 @@ assert.ok(security.addLabels.includes('security'));
 const terminalFile = 'home/.chezmoiexternals/zellij.externals.toml';
 const terminal = await update({}, { packageRules: [{ matchFileNames: [terminalFile], automerge: false }] }, terminalFile);
 assert.equal(terminal.automerge, false);
+// OSV forces inherit vulnerabilityAlerts and apply after package rules.
+const reviewOnly = {
+  vulnerabilityAlerts: { automerge: false },
+  packageRules: [{ matchPackageNames: ['*'], automerge: false }],
+};
+assert.equal((await update({}, reviewOnly)).automerge, false);
+assert.equal((await update({ isVulnerabilityAlert: true }, reviewOnly)).automerge, false);
+const reviewOnlySecurityRule = new Vulnerabilities(null).vulnerabilityToPackageRules({
+  vulnerability: { id: 'GHSA-test-test-test', affected: [], references: [] },
+  affected: {}, packageName: 'example', depVersion: '1.0.0',
+  fixedVersion: '1.0.1', datasource: 'npm',
+  packageFileConfig: mergeChildConfig(config, reviewOnly),
+});
+const reviewOnlyOsv = mergeChildConfig(reviewOnly, { packageRules: [reviewOnlySecurityRule] });
+assert.equal((await update({}, reviewOnlyOsv)).automerge, false);
+
 // Action references are pinned through Renovate's built-in helper.
 const action = await applyPackageRules({ ...config, manager: 'github-actions', depType: 'action', depName: 'actions/checkout' });
 assert.equal(action.pinDigests, true);
