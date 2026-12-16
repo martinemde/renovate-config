@@ -36,9 +36,12 @@ second runner configuration. Per-repository rules override the shared preset.
 ## Dependabot migration
 
 The central runner also enrolls the active repositories from the December 15
-Dependabot sweep. New consumers extend the reviewed v1.1.0 preset with a final
-all-package `automerge: false` rule; enrollment does not establish CI coverage or
-authorize automatic merging. Existing consumer policies remain unchanged.
+Dependabot sweep. New consumers extend the reviewed v1.1.0 preset with both a
+final all-package `automerge: false` rule and
+`vulnerabilityAlerts: { "automerge": false }`. Both are needed: OSV-generated
+security rules force values from `vulnerabilityAlerts` after package rules.
+Enrollment does not establish CI coverage or authorize automatic merging.
+Existing consumer policies remain unchanged.
 Archived `skillet` is excluded and remains archived.
 
 Remove Dependabot version-update configuration and disable automated security-fix
