@@ -11,6 +11,7 @@ assert.ok(Object.values(workflow.permissions).every(value => value === 'read'));
 const job = workflow.jobs.renovate;
 const targets = job.strategy.matrix.repository;
 assert.equal(new Set(targets).size, targets.length);
+assert.ok(!targets.includes('raix-bedrock'), 'Archived repositories must not be scheduled');
 for (const target of ['dotfiles', 'containers', 'beelink', 'renovate-config', 'homeassistant', 'dohm-ble', 'unifi']) {
   assert.ok(targets.includes(target));
 }

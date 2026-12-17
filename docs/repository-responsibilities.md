@@ -51,7 +51,7 @@ final all-package `automerge: false` rule and
 security rules force values from `vulnerabilityAlerts` after package rules.
 Enrollment does not establish CI coverage or authorize automatic merging.
 Existing consumer policies remain unchanged.
-Archived `skillet` is excluded and remains archived.
+Archived `skillet` and `raix-bedrock` are excluded and remain archived.
 
 Remove Dependabot version-update configuration and disable automated security-fix
 PRs after verifying Renovate activation. Keep dependency graphs and vulnerability
