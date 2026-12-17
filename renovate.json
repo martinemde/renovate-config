@@ -5,8 +5,10 @@
   ],
   "enabledManagers": [
     "github-actions",
+    "custom.regex",
     "renovate-config"
   ],
+  "minimumReleaseAge": "3 days",
   "automerge": false,
   "vulnerabilityAlerts": {"automerge": true},
   "packageRules": [
@@ -19,12 +21,34 @@
       "automerge": true
     },
     {
+      "description": "Keep the runner, CI, and example image together despite missing GHCR timestamps.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/renovatebot/renovate"],
+      "groupName": "Renovate engine",
+      "minimumReleaseAge": null,
+      "pinDigests": true
+    },
+    {
       "matchManagers": ["renovate-config"],
       "automerge": false
     },
     {
       "matchUpdateTypes": ["pin", "pinDigest"],
       "automerge": false
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/ci\\.yml$/",
+        "/^README\\.md$/"
+      ],
+      "matchStrings": [
+        "ghcr\\.io/renovatebot/renovate:(?<currentValue>[^\\s@'\"]+)@(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "depNameTemplate": "ghcr.io/renovatebot/renovate",
+      "datasourceTemplate": "docker"
     }
   ]
 }

@@ -19,6 +19,7 @@ const { config: resolved } = await resolveConfigPresets(preset);
 const config = mergeChildConfig(getConfig(), resolved);
 assert.equal(config.prHourlyLimit, 2);
 assert.equal(config.prConcurrentLimit, 5);
+assert.equal(config.vulnerabilityAlerts.minimumReleaseAge, null);
 
 async function update(overrides = {}, local = {}, packageFile = 'package.json') {
   const effective = mergeChildConfig(config, local);
@@ -89,8 +90,8 @@ assert.equal(docker.pinDigests, true);
 // Run the actual strict release filter; both young and undated releases stay pending.
 const ageConfig = { ...config, datasource: 'npm', packageName: 'example', depName: 'example', currentVersion: '1.0.0' };
 for (const [releaseTimestamp, pending] of [
-  [new Date(Date.now() - 8 * 86400000).toISOString(), false],
-  [new Date(Date.now() - 6 * 86400000).toISOString(), true],
+  [new Date(Date.now() - 73 * 3600000).toISOString(), false],
+  [new Date(Date.now() - 71 * 3600000).toISOString(), true],
   [undefined, true],
 ]) {
   const result = await filterInternalChecks(ageConfig, getVersioning('npm'), 'minor', [{ version: '1.1.0', releaseTimestamp }]);

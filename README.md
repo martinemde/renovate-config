@@ -17,6 +17,16 @@ stop other repositories. There is no autodiscovery or global automerge override.
 to this repository's runner and CI. Its dependency updates may automerge after
 the required `policy` check; shared-preset updates still require review.
 
+The runner image, CI's `RENOVATE_IMAGE`, and the validation example below are
+tracked together in one **Renovate engine** update. The required check extracts
+all three with Renovate and verifies that their version and digest match.
+Only `ghcr.io/renovatebot/renovate` bypasses release aging in this repository:
+GHCR's missing publication timestamps otherwise hold self-updates indefinitely.
+Updates remain digest-pinned and must pass the required `policy` check using
+the proposed engine before they can merge. Other dependencies retain the
+timestamp requirement and a three-day minimum age. Shared preset consumers
+need v1.2.0 or later for the shorter age.
+
 Containers pin PRs trigger build/smoke checks; merging affected recipes into main
 triggers publication. Beelink tracks allowlisted consumer Quadlet image pins.
 Dependency auto-merge must be enabled only after required CI is enforced in each target. Renovate does not deploy or restart services. NUI source
@@ -86,7 +96,7 @@ keeps untested terminal plugins review-only.
 - Recommended Renovate defaults, semantic commits, dependency dashboard, and
   `deps` / `automated` labels.
 - Two PRs per hour and five concurrent PRs for ordinary updates.
-- Seven-day minimum release age. Missing release timestamps fail closed;
+- Three-day minimum release age (v1.2.0 and later). Missing release timestamps fail closed;
   strict internal checks hold those updates pending rather than admitting them.
 - Squash PR automerge for minor, patch, digest, and major updates after required CI.
   Pin/pinDigest updates remain review-only.
@@ -110,7 +120,7 @@ or prove that tests cover an update. Each consumer must separately configure:
 3. Vulnerability alerts and supported lockfiles/ecosystems. Enable GitHub's
    dependency graph and grant the bot permission to read vulnerability alerts.
 
-A seven-day delay and a digest pin do not establish package trust, provenance,
+A three-day delay and a digest pin do not establish package trust, provenance,
 or freedom from malware. OSV and GitHub advisory coverage is incomplete; an
 update not identified as vulnerable follows the ordinary automerge policy.
 Local configuration can override this preset, including its safety settings.
@@ -126,11 +136,13 @@ age filtering. It makes no GitHub or registry requests.
 
 ```sh
 image='ghcr.io/renovatebot/renovate:44.216.5@sha256:029cf58d0213a20ed3f5e2c86f6261f29e73675b7e1b86659de096e0d3408051'
-docker run --rm --network none -v "$PWD:/repo:ro" -w /repo "$image" renovate-config-validator --no-global default.json
+docker run --rm --network none -v "$PWD:/repo:ro" -w /repo "$image" renovate-config-validator --no-global default.json renovate.json
 docker run --rm --network none -v "$PWD:/repo:ro" -w /repo --entrypoint node "$image" test/policy.mjs
 docker run --rm --network none -v "$PWD:/repo:ro" -w /repo --entrypoint node "$image" test/runner.mjs
+docker run --rm --network none -v "$PWD:/repo:ro" -w /repo --entrypoint node "$image" test/self-update.mjs
 ```
 
 The behavioral test intentionally uses internal APIs tied to the image version.
-When upgrading Renovate, review those APIs and rerun both checks before changing
-the pinned image. The stable required check for this repository is `policy`.
+Engine update PRs run these checks with the proposed image. Review internal API
+changes when a new engine fails the checks; do not leave CI on an older engine.
+The stable required check for this repository is `policy`.
