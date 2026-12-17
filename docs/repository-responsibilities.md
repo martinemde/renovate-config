@@ -1,10 +1,19 @@
 # Renovate repository responsibilities
 
+## Three-day release age
+
+The v1.2.0 preset reduces the ordinary minimum release age from seven days to
+three. Recognized security updates still bypass aging and require CI. Missing
+publication timestamps still hold ordinary updates pending. The central runner
+has a repository-local exception for its own image so missing GHCR timestamps
+do not prevent coordinated runner/CI engine updates. Consumers keep their
+pinned preset until they adopt the new release; release tags are not moved.
+
 ## Major and security update rollout
 
 The v1.1.0 preset allows major and security dependency updates to automerge.
 Adopt it only after the target has active, nonempty required CI checks with no
-Renovate bypass. Security updates bypass the seven-day release delay, not CI.
+Renovate bypass. Security updates bypass the configured release delay, not CI.
 Initial pins and shared-preset changes remain review-only. Existing compatibility
 constraints and deployment boundaries still apply; merging is not deployment
 approval, an infrastructure apply, or a runtime acceptance test.
@@ -77,8 +86,7 @@ GHCR Docker releases lack timestamps in the inspected Renovate datasource;
 strict timestamp-required aging can suppress proposals forever, including NUI
 consumer digest updates. This audit does **not** weaken that policy. Decide
 whether to allow a narrow manually reviewed no-timestamp exception or supply an
-independent publication-age check. Waiting seven days does not create a missing
-timestamp.
+independent publication-age check. Waiting longer does not create a missing timestamp.
 
 ## Consumer gaps
 
