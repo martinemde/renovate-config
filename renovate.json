@@ -1,14 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "github>martinemde/renovate-config#v1.0.0"
+    "github>martinemde/renovate-config#v1.2.0"
   ],
   "enabledManagers": [
     "github-actions",
     "custom.regex",
     "renovate-config"
   ],
-  "minimumReleaseAge": "3 days",
   "automerge": false,
   "vulnerabilityAlerts": {"automerge": true},
   "packageRules": [
