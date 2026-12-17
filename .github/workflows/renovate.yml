@@ -45,7 +45,6 @@ jobs:
           - mdphlex
           - mewmew
           - nats-agent-bridge
-          - raix-bedrock
           - starship-claude
           - sublet-js
           - tailscale
