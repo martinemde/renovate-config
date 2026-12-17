@@ -12,7 +12,8 @@ const job = workflow.jobs.renovate;
 const targets = job.strategy.matrix.repository;
 assert.equal(new Set(targets).size, targets.length);
 assert.ok(!targets.includes('raix-bedrock'), 'Archived repositories must not be scheduled');
-for (const target of ['dotfiles', 'containers', 'beelink', 'renovate-config', 'homeassistant', 'dohm-ble', 'unifi']) {
+assert.ok(!targets.includes('sublet-js'), 'Disabled repositories must not be scheduled');
+for (const target of ['dotfiles', 'containers', 'beelink', 'renovate-config', 'homeassistant', 'dohm-ble', 'unifi', 'ha-notify-lights']) {
   assert.ok(targets.includes(target));
 }
 assert.equal(job.strategy['fail-fast'], false);
