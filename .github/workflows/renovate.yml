@@ -41,12 +41,12 @@ jobs:
           - banchobox
           - gitable
           - ha-magic-climate
+          - ha-notify-lights
           - ha-propane-tracker
           - mdphlex
           - mewmew
           - nats-agent-bridge
           - starship-claude
-          - sublet-js
           - tailscale
           - text_player
           - textplayer
