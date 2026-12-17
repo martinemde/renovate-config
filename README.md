@@ -75,7 +75,7 @@ Add `renovate.json` using a reviewed release:
 ```json
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>martinemde/renovate-config#v1.1.0"],
+  "extends": ["github>martinemde/renovate-config#v1.2.0"],
   "packageRules": [
     { "matchManagers": ["renovate-config"], "automerge": false }
   ]
