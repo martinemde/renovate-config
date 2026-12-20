@@ -135,7 +135,7 @@ Renovate's real update flattening, package rules, OSV rule generation, and relea
 age filtering. It makes no GitHub or registry requests.
 
 ```sh
-image='ghcr.io/renovatebot/renovate:45.44.0@sha256:6bc7bcac5334357e4d152e90f49ea88e0a06ae93717a800a4a133693f6de7586'
+image='ghcr.io/renovatebot/renovate:45.44.2@sha256:1a93b7e83c759a5941064b98ed813a3776e9537166a372a72ec1e2866e533243'
 docker run --rm --network none -v "$PWD:/repo:ro" -w /repo "$image" renovate-config-validator --no-global default.json renovate.json
 docker run --rm --network none -v "$PWD:/repo:ro" -w /repo --entrypoint node "$image" test/policy.mjs
 docker run --rm --network none -v "$PWD:/repo:ro" -w /repo --entrypoint node "$image" test/runner.mjs

@@ -54,7 +54,7 @@ jobs:
     container:
       # Actions command files are owned by the runner, not the image's default user.
       options: --user 0
-      image: ghcr.io/renovatebot/renovate:45.44.0@sha256:6bc7bcac5334357e4d152e90f49ea88e0a06ae93717a800a4a133693f6de7586
+      image: ghcr.io/renovatebot/renovate:45.44.2@sha256:1a93b7e83c759a5941064b98ed813a3776e9537166a372a72ec1e2866e533243
     env:
       LOG_LEVEL: debug
       RENOVATE_PLATFORM: github
