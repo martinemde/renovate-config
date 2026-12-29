@@ -17,7 +17,7 @@ jobs:
           persist-credentials: false
       - name: Validate configuration and effective policy
         env:
-          RENOVATE_IMAGE: ghcr.io/renovatebot/renovate:45.57.3@sha256:d45927a3c39596a607d78a758bbf3aaa65689d1e7f9da6dd7782e3361c320cf9
+          RENOVATE_IMAGE: ghcr.io/renovatebot/renovate:45.58.0@sha256:da11ef41e8834d251bd190c23fe027c4b515a24662af76f92dcc5e7de6186962
         run: |
           docker run --rm --network none -v "$PWD:/repo:ro" -w /repo "$RENOVATE_IMAGE" renovate-config-validator --no-global default.json renovate.json
           docker run --rm --network none -v "$PWD:/repo:ro" -w /repo --entrypoint node "$RENOVATE_IMAGE" test/policy.mjs
